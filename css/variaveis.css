@@ -1,0 +1,269 @@
+/* ==========================================================================
+   VARIAVEIS.CSS — Hotel Oblívio
+   Tokens de design extraídos da identidade visual (oliva, linho e latão)
+   ========================================================================== */
+
+:root {
+  /* Tipografia Editorial */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Paleta Clara (Linho & Pedra Travertino) */
+  --surface: #f7f4ee;
+  --surface-elevated: #ffffff;
+  --surface-muted: #eee9de;
+  --surface-tint: rgba(28, 38, 34, 0.035);
+
+  --ink: #1b2621;
+  --ink-soft: #4c5953;
+  --ink-subtle: #6e7b74;
+
+  --border: rgba(27, 38, 33, 0.11);
+  --border-strong: rgba(27, 38, 33, 0.22);
+
+  /* Verde Botânico Profundo & Latão Antigo */
+  --forest: #173028;
+  --forest-hover: #0f221c;
+  --forest-soft: rgba(23, 48, 40, 0.08);
+  --accent: #9a7b3d;
+  --accent-hover: #7f642e;
+  --accent-light: #d5ba80;
+  --accent-rgb: 154, 123, 61;
+
+  /* Seções Escuras Arquitetônicas (Curvas) */
+  --dark-bg: #11211c;
+  --dark-bg-deep: #0b1613;
+  --dark-card: #172b25;
+  --dark-card-hover: #1d352e;
+  --dark-ink: #f4f0e7;
+  --dark-ink-soft: #c4ccc7;
+  --dark-ink-subtle: #909f98;
+  --dark-border: rgba(244, 240, 231, 0.12);
+  --dark-border-strong: rgba(213, 186, 128, 0.45);
+  --dark-input: #101e1a;
+
+  /* Cabeçalho */
+  --header-bg-scrolled: rgba(247, 244, 238, 0.92);
+  --header-border-scrolled: rgba(27, 38, 33, 0.09);
+
+  /* Estados Semânticos */
+  --danger: #9f3a30;
+  --danger-bg: rgba(159, 58, 48, 0.09);
+  --success: #215740;
+  --success-bg: rgba(33, 87, 64, 0.1);
+
+  /* Geometria & Elevação */
+  --container: 1240px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-section: 36px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 4px 16px rgba(17, 33, 28, 0.06);
+  --shadow-md: 0 14px 36px rgba(17, 33, 28, 0.1);
+  --shadow-lg: 0 28px 64px rgba(11, 22, 19, 0.18);
+  --shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.34);
+
+  /* Transições */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-height: 78px;
+}
+
+/* ================= MODO ESCURO (Obsidiana Botânica) ================= */
+:root[data-theme="dark"] {
+  --surface: #0d1512;
+  --surface-elevated: #14201c;
+  --surface-muted: #192823;
+  --surface-tint: rgba(244, 240, 231, 0.045);
+
+  --ink: #f3efe6;
+  --ink-soft: #c0c8c3;
+  --ink-subtle: #909e97;
+
+  --border: rgba(243, 239, 230, 0.11);
+  --border-strong: rgba(243, 239, 230, 0.24);
+
+  --forest: #274a3e;
+  --forest-hover: #325e4f;
+  --forest-soft: rgba(213, 186, 128, 0.12);
+  --accent: #d5ba80;
+  --accent-hover: #e4cc98;
+  --accent-rgb: 213, 186, 128;
+
+  --dark-bg: #12201c;
+  --dark-bg-deep: #09100e;
+  --dark-card: #182a24;
+  --dark-card-hover: #1e342d;
+  --dark-border: rgba(243, 239, 230, 0.11);
+  --dark-input: #0e1815;
+
+  --header-bg-scrolled: rgba(13, 21, 18, 0.9);
+  --header-border-scrolled: rgba(243, 239, 230, 0.09);
+
+  --danger: #e48479;
+  --danger-bg: rgba(228, 132, 121, 0.14);
+  --success: #7cc9a6;
+  --success-bg: rgba(124, 201, 166, 0.14);
+
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.5);
+}
+
+/* ================= UTILITÁRIOS COMPARTILHADOS ================= */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4.5vw, 40px);
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.section-kicker::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.85;
+}
+
+.section-kicker--light {
+  color: var(--accent-light);
+}
+
+.serif-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Botões Globais */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s var(--ease-out),
+    box-shadow 0.25s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background-color: var(--forest);
+  color: #f7f4ee;
+  border: 1px solid transparent;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--forest-hover);
+  box-shadow: 0 8px 22px rgba(17, 33, 28, 0.2);
+}
+
+.btn--accent {
+  background-color: var(--accent-light);
+  color: #13211c;
+  border: 1px solid transparent;
+}
+
+.btn--accent:hover:not(:disabled) {
+  background-color: #e2ca95;
+  box-shadow: 0 8px 24px rgba(213, 186, 128, 0.26);
+}
+
+.btn--outline-dark {
+  background-color: transparent;
+  color: var(--dark-ink);
+  border: 1px solid rgba(244, 240, 231, 0.34);
+}
+
+.btn--outline-dark:hover:not(:disabled) {
+  background-color: rgba(244, 240, 231, 0.08);
+  border-color: var(--accent-light);
+  color: var(--accent-light);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+}
+
+.btn--outline:hover:not(:disabled) {
+  border-color: var(--forest);
+  background-color: var(--forest-soft);
+}
+
+.btn--ghost-light {
+  background-color: transparent;
+  color: #f7f4ee;
+  border: 1px solid rgba(247, 244, 238, 0.42);
+}
+
+.btn--ghost-light:hover:not(:disabled) {
+  background-color: rgba(247, 244, 238, 0.14);
+  border-color: #f7f4ee;
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+/* Revelação suave no scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.75s var(--ease-out),
+    transform 0.75s var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,132 @@
+/* ==========================================================================
+   RODAPE.CSS — Hotel Oblívio
+   Rodapé editorial escuro com logotipo transparente e navegação organizada
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--dark-bg-deep);
+  color: var(--dark-ink);
+  padding: 76px 0 36px;
+  border-top: 1px solid rgba(244, 240, 231, 0.08);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 0.85fr 1.1fr;
+  gap: 48px;
+  padding-bottom: 52px;
+  border-bottom: 1px solid rgba(244, 240, 231, 0.1);
+}
+
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.footer-logo-link {
+  display: inline-block;
+  width: fit-content;
+  transition: opacity 0.25s ease;
+}
+
+.footer-logo-link:hover {
+  opacity: 0.85;
+}
+
+.footer-logo-img {
+  width: 158px;
+  height: auto;
+}
+
+.footer-tagline {
+  max-width: 300px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--dark-ink-soft);
+}
+
+.footer-col h2 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin-bottom: 18px;
+}
+
+.footer-links,
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footer-links a,
+.footer-contact-list a,
+.footer-contact-list p {
+  font-size: 0.88rem;
+  color: var(--dark-ink-soft);
+  transition: color 0.22s ease;
+  width: fit-content;
+}
+
+.footer-links a:hover,
+.footer-contact-list a:hover {
+  color: var(--accent-light);
+}
+
+.footer-privacy-note {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--dark-ink-subtle);
+  max-width: 260px;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 26px;
+  font-size: 0.8rem;
+  color: var(--dark-ink-subtle);
+}
+
+.footer-lgpd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--dark-ink-soft);
+}
+
+.footer-lgpd-tag svg {
+  color: var(--accent-light);
+  flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 38px;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding: 58px 0 30px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: 36px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

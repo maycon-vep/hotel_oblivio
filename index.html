@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hotel Oblívio — hospedagem tranquila em Samambaia, Brasília. Arquitetura em madeira e pedra, café da manhã artesanal e reserva direta sem burocracia.">
+  <meta name="theme-color" content="#11211c">
+  <link rel="icon" type="image/png" href="./assets/img/favicon.png">
+  <title>Hotel Oblívio | Hospedagem em Brasília</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/variaveis.css">
+  <link rel="stylesheet" href="./css/header.css">
+  <link rel="stylesheet" href="./css/sections.css">
+  <link rel="stylesheet" href="./css/modais.css">
+  <link rel="stylesheet" href="./css/rodape.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("hotel-oblivio-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Cabeçalho Principal -->
+  <header class="site-header" id="topo">
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="Hotel Oblívio — início">
+        <span class="brand-mark-wrap" aria-hidden="true">
+          <img class="brand-mark brand-mark--light" src="./assets/img/logo-mark-light.png" alt="" width="295" height="180">
+          <img class="brand-mark brand-mark--dark" src="./assets/img/logo-mark-dark.png" alt="" width="295" height="180">
+        </span>
+        <span class="brand-wordmark">Hotel Oblívio</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a class="nav-link" href="#acomodacoes" data-i18n="nav.rooms">Acomodações</a>
+        <a class="nav-link" href="#experiencias" data-i18n="nav.experiences">A Casa</a>
+        <a class="nav-link" href="#localizacao" data-i18n="nav.location">Localização</a>
+        <a class="nav-link" href="#faq" data-i18n="nav.faq">Dúvidas</a>
+        <a class="nav-link" href="#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="language-switcher" role="group" aria-label="Idioma">
+          <button type="button" class="language-button active" data-language="pt-BR" aria-pressed="true">PT</button>
+          <button type="button" class="language-button" data-language="es" aria-pressed="false">ES</button>
+          <button type="button" class="language-button" data-language="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+
+        <button type="button" class="nav-cta" data-open-reservation id="header-reserve-btn" aria-label="Abrir reserva">
+          <span class="nav-cta-text-desktop" data-i18n="nav.book">Reservar</span>
+          <span class="reservation-badge" id="reservation-badge" hidden>0</span>
+          <svg class="nav-cta-icon-mobile" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </button>
+
+        <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-panel">
+      <nav class="mobile-nav-list" aria-label="Menu móvel">
+        <a href="#acomodacoes"><em data-i18n="nav.rooms">Acomodações</em><span>01</span></a>
+        <a href="#experiencias"><em data-i18n="nav.experiences">A Casa</em><span>02</span></a>
+        <a href="#localizacao"><em data-i18n="nav.location">Localização</em><span>03</span></a>
+        <a href="#faq"><em data-i18n="nav.faq">Dúvidas</em><span>04</span></a>
+        <a href="#contato"><em data-i18n="nav.contact">Contato</em><span>05</span></a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <div class="mobile-utils">
+          <div class="language-switcher" role="group" aria-label="Idioma">
+            <button type="button" class="language-button active" data-language="pt-BR" aria-pressed="true">PT</button>
+            <button type="button" class="language-button" data-language="es" aria-pressed="false">ES</button>
+            <button type="button" class="language-button" data-language="en" aria-pressed="false">EN</button>
+          </div>
+          <span style="font-size:0.78rem;color:var(--ink-subtle);">Brasília · DF</span>
+        </div>
+        <button type="button" class="btn btn--primary btn--full" data-open-reservation data-i18n="nav.book">Reservar</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- 1. HERO EDITORIAL FULL-BLEED -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img src="./assets/img/hero.jpg" alt="Fachada em concreto aparente, madeira e piscina do Hotel Oblívio ao entardecer" width="1344" height="756">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-location-label" data-i18n="hero.label">Samambaia · Brasília, DF</p>
+          <h1 id="hero-title" class="hero-title">
+            <span data-i18n="hero.titleStart">Descanso bem-desenhado,</span><br>
+            <em data-i18n="hero.titleEm">no seu ritmo.</em>
+          </h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            Arquitetura em madeira e pedra travertino, suítes silenciosas e café da manhã servido sem pressa no Distrito Federal.
+          </p>
+          <div class="hero-actions">
+            <a href="#acomodacoes" class="btn btn--accent" data-i18n="hero.ctaPrimary">Ver acomodações</a>
+            <a href="#experiencias" class="btn btn--ghost-light" data-i18n="hero.ctaSecondary">Conhecer a casa</a>
+          </div>
+        </div>
+
+        <!-- Barra de Disponibilidade Integrada -->
+        <form class="booking-dock" id="availability-form" aria-label="Consultar disponibilidade">
+          <label class="dock-field">
+            <span data-i18n="booking.checkin">Entrada</span>
+            <input id="checkin" type="date" name="checkin" required>
+          </label>
+          <label class="dock-field">
+            <span data-i18n="booking.checkout">Saída</span>
+            <input id="checkout" type="date" name="checkout" required>
+          </label>
+          <label class="dock-field">
+            <span data-i18n="booking.guests">Hóspedes</span>
+            <select id="guests" name="guests">
+              <option value="1" data-i18n="guests.1">1 hóspede</option>
+              <option value="2" selected data-i18n="guests.2">2 hóspedes</option>
+              <option value="3" data-i18n="guests.3">3 hóspedes</option>
+              <option value="4" data-i18n="guests.4">4 hóspedes</option>
+            </select>
+          </label>
+          <button type="submit" class="dock-submit" id="availability-submit">
+            <span data-i18n="booking.check">Consultar datas</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </form>
+        <p class="dock-caption" id="dock-caption" role="status" aria-live="polite" data-i18n="booking.notice">
+          Cancelamento gratuito até 48h antes da entrada. Atendimento demonstrativo em ambiente front-end.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. PILARES DA HOSPEDAGEM -->
+    <section class="pillars-section" aria-label="Diferenciais do Hotel Oblívio">
+      <div class="container">
+        <div class="pillars-grid reveal">
+          <article class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18"/>
+                <path d="M12 3a14 14 0 0 1 0 18"/>
+                <path d="M12 3a14 14 0 0 0 0 18"/>
+              </svg>
+            </div>
+            <h2 data-i18n="pillars.1.title">Recepção trilíngue</h2>
+            <p data-i18n="pillars.1.desc">Equipe preparada para receber em português, espanhol e inglês durante toda a estadia.</p>
+          </article>
+
+          <article class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h2 data-i18n="pillars.2.title">Acesso prático no DF</h2>
+            <p data-i18n="pillars.2.desc">Sediado em Samambaia, com deslocamento direto para o Plano Piloto e o aeroporto.</p>
+          </article>
+
+          <article class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <line x1="12" y1="20" x2="12.01" y2="20"/>
+              </svg>
+            </div>
+            <h2 data-i18n="pillars.3.title">Conexão estável</h2>
+            <p data-i18n="pillars.3.desc">Wi-Fi por fibra óptica nas suítes e nas áreas de jardim, ideal para trabalhar ou descansar.</p>
+          </article>
+
+          <article class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                <line x1="6" y1="2" x2="6" y2="4"/>
+                <line x1="10" y1="2" x2="10" y2="4"/>
+                <line x1="14" y1="2" x2="14" y2="4"/>
+              </svg>
+            </div>
+            <h2 data-i18n="pillars.4.title">Mesa da manhã inclusa</h2>
+            <p data-i18n="pillars.4.desc">Pão de fermentação natural, frutas da estação e café coado na hora incluídos na diária.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BLOCO ESCURO CURVO — ACOMODAÇÕES & SIMULADOR STICKY -->
+    <section class="rooms-curved-section" id="acomodacoes" aria-labelledby="rooms-title">
+      <div class="container">
+
+        <header class="rooms-header reveal">
+          <p class="section-kicker section-kicker--light" data-i18n="rooms.kicker">Acomodações</p>
+          <h2 id="rooms-title" data-i18n="rooms.title">Três suítes desenhadas para ficar em silêncio</h2>
+          <p data-i18n="rooms.subtitle">
+            Escolha a suíte que combina com a sua viagem, selecione as datas e personalize a estadia com serviços extras no simulador ao lado.
+          </p>
+        </header>
+
+        <!-- Faixa de Métricas da Hospedagem -->
+        <div class="metrics-strip reveal" aria-label="Resumo da estrutura">
+          <div class="metric-cell">
+            <strong class="tabular">3</strong>
+            <span data-i18n="metrics.1">categorias de suíte</span>
+          </div>
+          <div class="metric-cell">
+            <strong class="tabular">36–68 m²</strong>
+            <span data-i18n="metrics.2">área interna ampla</span>
+          </div>
+          <div class="metric-cell">
+            <strong class="tabular">15h / 12h</strong>
+            <span data-i18n="metrics.3">entrada e saída</span>
+          </div>
+          <div class="metric-cell">
+            <strong class="tabular">48h</strong>
+            <span data-i18n="metrics.4">cancelamento grátis</span>
+          </div>
+        </div>
+
+        <!-- Filtros por perfil -->
+        <div class="room-filters reveal" role="group" aria-label="Filtrar acomodações">
+          <button type="button" class="filter-chip is-active" data-filter="all" data-i18n="filter.all">Todas</button>
+          <button type="button" class="filter-chip" data-filter="vista" data-i18n="filter.view">Vista verde</button>
+          <button type="button" class="filter-chip" data-filter="banheira" data-i18n="filter.bath">Banheira</button>
+          <button type="button" class="filter-chip" data-filter="terraco" data-i18n="filter.terrace">Terraço privativo</button>
+        </div>
+
+        <!-- Layout 2 colunas: Suítes + Card Sticky de Montagem de Estadia -->
+        <div class="stay-builder-layout">
+
+          <div class="rooms-stack" id="rooms-list">
+            <!-- Suíte Horizonte -->
+            <article class="room-card is-selected reveal" data-room-id="horizonte" data-room="Suíte Horizonte" data-price="780" data-tags="all vista">
+              <div class="room-media">
+                <img src="./assets/img/suite-horizonte.jpg" alt="Suíte Horizonte com painel de freijó, cama queen e janela para a mata" width="1152" height="864">
+                <span class="room-badge" data-i18n="room.horizonte.badge">Mais procurada</span>
+              </div>
+              <div class="room-content">
+                <div>
+                  <div class="room-top-row">
+                    <div>
+                      <p class="room-category" data-i18n="room.horizonte.cat">Suíte · 48 m²</p>
+                      <h3 data-i18n="room.horizonte.name">Suíte Horizonte</h3>
+                    </div>
+                    <p class="room-price tabular">
+                      <strong>R$ 780</strong>
+                      <span data-i18n="room.perNight">por noite</span>
+                    </p>
+                  </div>
+                  <p class="room-description" data-i18n="room.horizonte.desc">
+                    Parede envidraçada voltada para a vegetação, cama queen em linho lavado, painel em madeira freijó e acústica reforçada.
+                  </p>
+                  <div class="room-specs">
+                    <span class="spec-tag" data-i18n="room.horizonte.spec1">Até 2 hóspedes</span>
+                    <span class="spec-tag" data-i18n="room.horizonte.spec2">Cama queen</span>
+                    <span class="spec-tag" data-i18n="room.horizonte.spec3">Vista panorâmica</span>
+                  </div>
+                </div>
+                <div class="room-actions">
+                  <button type="button" class="btn btn--outline-dark btn--details" data-room-details="horizonte" data-i18n="room.details">Ver detalhes</button>
+                  <button type="button" class="btn btn--outline-dark btn--select" data-select-room="horizonte" data-i18n="room.selected">Selecionada</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Quarto Pátio -->
+            <article class="room-card reveal reveal-delay-1" data-room-id="patio" data-room="Quarto Pátio" data-price="560" data-tags="all banheira">
+              <div class="room-media">
+                <img src="./assets/img/quarto-patio.jpg" alt="Quarto Pátio com jardim privativo e banheira de pedra" width="1152" height="864">
+                <span class="room-badge" data-i18n="room.patio.badge">Com banheira</span>
+              </div>
+              <div class="room-content">
+                <div>
+                  <div class="room-top-row">
+                    <div>
+                      <p class="room-category" data-i18n="room.patio.cat">Quarto · 36 m²</p>
+                      <h3 data-i18n="room.patio.name">Quarto Pátio</h3>
+                    </div>
+                    <p class="room-price tabular">
+                      <strong>R$ 560</strong>
+                      <span data-i18n="room.perNight">por noite</span>
+                    </p>
+                  </div>
+                  <p class="room-description" data-i18n="room.patio.desc">
+                    Abertura direta para um jardim interno murado com oliveiras, banheira de imersão em pedra e luz natural filtrada o dia todo.
+                  </p>
+                  <div class="room-specs">
+                    <span class="spec-tag" data-i18n="room.patio.spec1">Até 2 hóspedes</span>
+                    <span class="spec-tag" data-i18n="room.patio.spec2">Cama queen</span>
+                    <span class="spec-tag" data-i18n="room.patio.spec3">Banheira de pedra</span>
+                  </div>
+                </div>
+                <div class="room-actions">
+                  <button type="button" class="btn btn--outline-dark btn--details" data-room-details="patio" data-i18n="room.details">Ver detalhes</button>
+                  <button type="button" class="btn btn--outline-dark btn--select" data-select-room="patio" data-i18n="room.select">Selecionar</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Suíte Neblina -->
+            <article class="room-card reveal reveal-delay-2" data-room-id="neblina" data-room="Suíte Neblina" data-price="920" data-tags="all vista terraco">
+              <div class="room-media">
+                <img src="./assets/img/suite-neblina.jpg" alt="Suíte Neblina com cama king e terraço privativo com hidromassagem" width="1152" height="864">
+                <span class="room-badge" data-i18n="room.neblina.badge">Terraço privativo</span>
+              </div>
+              <div class="room-content">
+                <div>
+                  <div class="room-top-row">
+                    <div>
+                      <p class="room-category" data-i18n="room.neblina.cat">Suíte premium · 68 m²</p>
+                      <h3 data-i18n="room.neblina.name">Suíte Neblina</h3>
+                    </div>
+                    <p class="room-price tabular">
+                      <strong>R$ 920</strong>
+                      <span data-i18n="room.perNight">por noite</span>
+                    </p>
+                  </div>
+                  <p class="room-description" data-i18n="room.neblina.desc">
+                    Nossa maior acomodação: teto ripado em madeira, cama king, deck externo com espreguiçadeira e banheira aquecida ao ar livre.
+                  </p>
+                  <div class="room-specs">
+                    <span class="spec-tag" data-i18n="room.neblina.spec1">Até 3 hóspedes</span>
+                    <span class="spec-tag" data-i18n="room.neblina.spec2">Cama king</span>
+                    <span class="spec-tag" data-i18n="room.neblina.spec3">Deck &amp; ofurô</span>
+                  </div>
+                </div>
+                <div class="room-actions">
+                  <button type="button" class="btn btn--outline-dark btn--details" data-room-details="neblina" data-i18n="room.details">Ver detalhes</button>
+                  <button type="button" class="btn btn--outline-dark btn--select" data-select-room="neblina" data-i18n="room.select">Selecionar</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Painel Sticky de Montagem e Resumo -->
+          <aside class="builder-sticky-col" aria-label="Resumo da estadia">
+            <div class="builder-card">
+              <div class="builder-preview">
+                <img id="builder-img" src="./assets/img/suite-horizonte.jpg" alt="Suíte selecionada" width="1152" height="864">
+                <div class="builder-preview-overlay">
+                  <span class="builder-preview-label" data-i18n="builder.label">Acomodação selecionada</span>
+                  <strong class="builder-preview-title" id="builder-room-name">Suíte Horizonte</strong>
+                </div>
+              </div>
+
+              <div class="builder-body">
+                <div class="builder-dates-grid">
+                  <label class="dark-field">
+                    <span data-i18n="booking.checkin">Entrada</span>
+                    <input type="date" id="builder-checkin">
+                  </label>
+                  <label class="dark-field">
+                    <span data-i18n="booking.checkout">Saída</span>
+                    <input type="date" id="builder-checkout">
+                  </label>
+                </div>
+
+                <label class="dark-field">
+                  <span data-i18n="booking.guests">Hóspedes</span>
+                  <select id="builder-guests">
+                    <option value="1" data-i18n="guests.1">1 hóspede</option>
+                    <option value="2" selected data-i18n="guests.2">2 hóspedes</option>
+                    <option value="3" data-i18n="guests.3">3 hóspedes</option>
+                    <option value="4" data-i18n="guests.4">4 hóspedes</option>
+                  </select>
+                </label>
+
+                <div>
+                  <p class="builder-addons-head" data-i18n="builder.addonsTitle">Adicionais opcionais</p>
+                  <div class="addons-list">
+                    <label class="addon-option">
+                      <span class="addon-left">
+                        <input type="checkbox" class="addon-check" data-addon-id="cafe" data-addon-price="90">
+                        <span data-i18n="addon.breakfast">Café no quarto</span>
+                      </span>
+                      <span class="addon-price tabular">+ R$ 90</span>
+                    </label>
+                    <label class="addon-option">
+                      <span class="addon-left">
+                        <input type="checkbox" class="addon-check" data-addon-id="spa" data-addon-price="180">
+                        <span data-i18n="addon.spa">Sessão de Spa</span>
+                      </span>
+                      <span class="addon-price tabular">+ R$ 180</span>
+                    </label>
+                    <label class="addon-option">
+                      <span class="addon-left">
+                        <input type="checkbox" class="addon-check" data-addon-id="transfer" data-addon-price="120">
+                        <span data-i18n="addon.transfer">Transfer aeroporto</span>
+                      </span>
+                      <span class="addon-price tabular">+ R$ 120</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="builder-summary tabular">
+                  <div class="summary-row">
+                    <span id="summary-nights-label">Diárias (2 noites)</span>
+                    <strong id="summary-room-subtotal">R$ 1.560,00</strong>
+                  </div>
+                  <div class="summary-row" id="summary-addons-row" hidden>
+                    <span data-i18n="builder.addonsSubtotal">Adicionais</span>
+                    <strong id="summary-addons-subtotal">R$ 0,00</strong>
+                  </div>
+                  <div class="summary-row summary-row--total">
+                    <span data-i18n="builder.total">Total estimado</span>
+                    <strong id="summary-total">R$ 1.560,00</strong>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn--accent btn--full" id="builder-add-btn" data-i18n="builder.add">
+                  Adicionar e reservar
+                </button>
+                <p class="builder-note" data-i18n="builder.note">
+                  Sem cobrança imediata. Revise tudo antes de confirmar.
+                </p>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIÊNCIAS & A CASA (Retorno Claro Curvo) -->
+    <section class="experience-section" id="experiencias" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="experience-grid">
+          <div class="experience-visual reveal">
+            <div class="experience-photo-frame">
+              <img src="./assets/img/experiencia-cafe.jpg" alt="Mesa de café da manhã artesanal no pátio sombreado por pergolado de madeira" width="1152" height="864">
+            </div>
+            <div class="experience-caption-card">
+              <strong data-i18n="exp.cardTitle">Pátio da Manhã</strong>
+              <span data-i18n="exp.cardDesc">Servido diariamente das 7h às 10h30 sob o pergolado de madeira.</span>
+            </div>
+          </div>
+
+          <div class="experience-copy reveal reveal-delay-1">
+            <p class="section-kicker" data-i18n="exp.kicker">A Casa</p>
+            <h2 id="experience-title" data-i18n="exp.title">Poucos quartos, rotina calma e cuidado no básico.</h2>
+            <p class="experience-intro" data-i18n="exp.intro">
+              Preferimos fazer o essencial muito bem: roupa de cama respirável, silêncio à noite, cozinha fresca pela manhã e atendimento direto com quem conhece Brasília.
+            </p>
+
+            <div class="chapters-list">
+              <article class="chapter-item">
+                <span class="chapter-num">01</span>
+                <div>
+                  <h3 data-i18n="exp.c1.title">Conforto feito para durar a noite inteira</h3>
+                  <p data-i18n="exp.c1.desc">Isolamento acústico, cortinas blackout em linho grosso e iluminação quente regulável para descansar de verdade.</p>
+                </div>
+              </article>
+              <article class="chapter-item">
+                <span class="chapter-num">02</span>
+                <div>
+                  <h3 data-i18n="exp.c2.title">Mesa regional sem excessos</h3>
+                  <p data-i18n="exp.c2.desc">Pães de fermentação natural, queijos artesanais do Cerrado, frutas frescas e café especial extraído na hora.</p>
+                </div>
+              </article>
+              <article class="chapter-item">
+                <span class="chapter-num">03</span>
+                <div>
+                  <h3 data-i18n="exp.c3.title">Privacidade e segurança de ponta a ponta</h3>
+                  <p data-i18n="exp.c3.desc">Entrada discreta, atendimento personalizado e tratamento responsável das informações informadas no cadastro.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="privacy-callout">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <p>
+                <strong data-i18n="exp.privacyTitle">Transparência e LGPD:</strong>
+                <span data-i18n="exp.privacyText">nome, e-mail, telefone e dados da estadia são tratados exclusivamente para atendimento e processamento de reservas.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOCALIZAÇÃO -->
+    <section class="location-section" id="localizacao" aria-labelledby="location-title">
+      <div class="container">
+        <div class="location-grid">
+          <div class="location-copy reveal">
+            <p class="section-kicker" data-i18n="loc.kicker">Localização</p>
+            <h2 id="location-title" data-i18n="loc.title">Em Samambaia, conectado a Brasília inteira</h2>
+            <address class="location-address">
+              CCI Sênior, Samambaia<br>
+              Brasília — Distrito Federal
+            </address>
+
+            <div class="location-distances">
+              <div class="distance-row">
+                <span data-i18n="loc.d1">Estação Samambaia (Metrô)</span>
+                <strong class="tabular">~ 6 min</strong>
+              </div>
+              <div class="distance-row">
+                <span data-i18n="loc.d2">Aeroporto Internacional de Brasília</span>
+                <strong class="tabular">~ 28 min</strong>
+              </div>
+              <div class="distance-row">
+                <span data-i18n="loc.d3">Esplanada e Parque da Cidade</span>
+                <strong class="tabular">~ 32 min</strong>
+              </div>
+            </div>
+
+            <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=CCI+Senior+Samambaia+Distrito+Federal" target="_blank" rel="noopener">
+              <span data-i18n="loc.cta">Ver rota no Google Maps</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"/>
+                <polyline points="7 7 17 7 17 17"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="map-frame reveal reveal-delay-1">
+            <iframe
+              title="Mapa de localização do Hotel Oblívio — CCI Sênior, Samambaia"
+              src="https://www.google.com/maps?q=CCI+Senior+Samambaia+Distrito+Federal&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PERGUNTAS FREQUENTES -->
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-intro reveal">
+            <p class="section-kicker" data-i18n="faq.kicker">Dúvidas</p>
+            <h2 id="faq-title" data-i18n="faq.title">Antes de fazer as malas</h2>
+            <p data-i18n="faq.subtitle">As respostas mais comuns sobre horários, política de cancelamento, pets e proteção de dados.</p>
+            <a href="#contato" class="btn btn--outline" data-i18n="faq.cta">Falar com a recepção</a>
+          </div>
+
+          <div class="faq-list reveal reveal-delay-1">
+            <article class="faq-item open">
+              <button class="faq-trigger" type="button" aria-expanded="true">
+                <span data-i18n="faq.q1">Qual é o horário de check-in e check-out?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p data-i18n="faq.a1">O check-in começa às 15h e o check-out acontece até as 12h. Se precisar chegar mais cedo ou sair um pouco depois, avise na reserva para verificarmos disponibilidade.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span data-i18n="faq.q2">Como funciona o cancelamento ou remarcação?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p data-i18n="faq.a2">Cancelamentos gratuitos podem ser solicitados até 48 horas antes da data de entrada. Após esse prazo, valem as condições da tarifa escolhida no momento da confirmação.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span data-i18n="faq.q3">Animais de estimação são bem-vindos?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p data-i18n="faq.a3">Sim, em acomodações selecionadas mediante aviso prévio, taxa adicional e leitura das regras de convivência nas áreas comuns.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span data-i18n="faq.q4">O café da manhã já está incluído na diária?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p data-i18n="faq.a4">Sim. Todas as suítes incluem o café da manhã servido no Pátio da Manhã entre 7h e 10h30. Caso prefira receber na suíte, basta adicionar o serviço ao montar sua reserva.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span data-i18n="faq.q5">Como meus dados pessoais são protegidos?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p data-i18n="faq.a5">Seguimos os princípios da LGPD. As informações fornecidas nos formulários são usadas apenas para atendimento e simulação de reserva, com controles de privacidade e opção de exclusão a pedido do titular.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTATO -->
+    <section class="contact-section" id="contato" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-shell reveal">
+          <div class="contact-info">
+            <p class="section-kicker" data-i18n="contact.kicker">Contato</p>
+            <h2 id="contact-title" data-i18n="contact.title">Planeje sua vinda com a gente</h2>
+            <p data-i18n="contact.subtitle">Envie uma dúvida sobre datas, hospedagem para pequenos grupos ou pedidos especiais.</p>
+
+            <div class="contact-channels">
+              <div class="channel-row">
+                <span class="channel-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                    <polyline points="22,6 12,13 2,6"/>
+                  </svg>
+                </span>
+                <div>
+                  <small data-i18n="contact.emailLabel">E-mail</small>
+                  <a href="mailto:reservas@hoteloblivio.com.br">reservas@hoteloblivio.com.br</a>
+                </div>
+              </div>
+
+              <div class="channel-row">
+                <span class="channel-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </span>
+                <div>
+                  <small data-i18n="contact.phoneLabel">Telefone e WhatsApp</small>
+                  <a href="tel:+556133330000" class="tabular">+55 (61) 3333-0000</a>
+                </div>
+              </div>
+
+              <div class="channel-row">
+                <span class="channel-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <polyline points="12 7 12 12 15 15"/>
+                  </svg>
+                </span>
+                <div>
+                  <small data-i18n="contact.hoursLabel">Atendimento</small>
+                  <strong data-i18n="contact.hoursValue">Todos os dias, das 7h às 22h</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <label class="field">
+              <span data-i18n="form.name">Nome completo</span>
+              <input name="name" autocomplete="name" required data-placeholder-i18n="form.namePh" placeholder="Seu nome">
+            </label>
+            <label class="field">
+              <span data-i18n="form.email">E-mail</span>
+              <input name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
+            </label>
+            <label class="field field--full">
+              <span data-i18n="form.phone">Telefone</span>
+              <input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="15" placeholder="(61) 99999-9999" pattern="[\d\s()+-]{10,15}" required>
+            </label>
+            <label class="field field--full">
+              <span data-i18n="form.message">Mensagem</span>
+              <textarea name="message" rows="4" required data-placeholder-i18n="form.messagePh" placeholder="Conte as datas desejadas ou como podemos ajudar"></textarea>
+            </label>
+            <label class="consent-row">
+              <input type="checkbox" name="consent" required>
+              <span>
+                <span data-i18n="form.consentStart">Li e aceito os</span>
+                <a href="#termos" class="inline-link" data-open-policy data-i18n="legal.terms">Termos de Uso</a>
+                <span data-i18n="form.consentAnd">e a</span>
+                <a href="#privacidade" class="inline-link" data-open-policy data-i18n="legal.privacy">Política de Privacidade</a>.
+              </span>
+            </label>
+            <p class="form-hint" data-i18n="form.lgpdHint">Dados utilizados exclusivamente para retorno e atendimento hoteleiro, em conformidade com a LGPD.</p>
+            <div class="field--full">
+              <button class="btn btn--primary" type="submit" data-i18n="form.send">Enviar mensagem</button>
+            </div>
+            <p class="form-feedback" id="contact-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CHAMADA FINAL -->
+    <section class="cta-band" id="reserva" aria-labelledby="cta-title">
+      <div class="container cta-band-inner reveal">
+        <div>
+          <p class="section-kicker section-kicker--light" data-i18n="cta.kicker">Reserva direta</p>
+          <h2 id="cta-title" data-i18n="cta.title">Reserve diretamente e ajuste datas sem dor de cabeça.</h2>
+          <p data-i18n="cta.desc">Escolha a suíte, adicione mimos opcionais e finalize tudo em poucos passos.</p>
+        </div>
+        <button class="btn btn--accent" type="button" data-open-reservation data-i18n="cta.button">Abrir reserva</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#topo" class="footer-logo-link" aria-label="Hotel Oblívio — voltar ao topo">
+            <img class="footer-logo-img" src="./assets/img/logo-light.png" alt="Hotel Oblívio" width="390" height="240">
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline">
+            Um hotel de poucos quartos em Samambaia, pensado em madeira, pedra e silêncio.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h2 data-i18n="footer.contactTitle">Contato</h2>
+          <div class="footer-contact-list">
+            <a href="mailto:reservas@hoteloblivio.com.br">reservas@hoteloblivio.com.br</a>
+            <a href="tel:+556133330000" class="tabular">+55 (61) 3333-0000</a>
+            <p>Samambaia, Brasília — DF</p>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h2 data-i18n="footer.navTitle">Navegação</h2>
+          <div class="footer-links">
+            <a href="#acomodacoes" data-i18n="nav.rooms">Acomodações</a>
+            <a href="#experiencias" data-i18n="nav.experiences">A Casa</a>
+            <a href="#localizacao" data-i18n="nav.location">Localização</a>
+            <a href="#faq" data-i18n="nav.faq">Dúvidas</a>
+            <a href="#contato" data-i18n="nav.contact">Contato</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h2 data-i18n="footer.legalTitle">Privacidade</h2>
+          <div class="footer-links">
+            <a href="#termos" id="termos" data-open-policy data-i18n="legal.terms">Termos de Uso</a>
+            <a href="#privacidade" id="privacidade" data-open-policy data-i18n="legal.privacy">Política de Privacidade</a>
+          </div>
+          <p class="footer-privacy-note" data-i18n="footer.privacyNote">
+            Este site simula o fluxo de reservas em front-end; nenhum pagamento real é cobrado.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.copy">© 2026 Hotel Oblívio. Todos os direitos reservados.</p>
+        <p class="footer-lgpd-tag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span data-i18n="footer.lgpd">Em conformidade com a LGPD</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Banner de Cookies -->
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Aviso de cookies e privacidade">
+    <p>
+      <strong data-i18n="cookie.title">Preferências de privacidade</strong><br>
+      <span data-i18n="cookie.desc">Usamos armazenamento local apenas para lembrar idioma, tema e esta escolha. Leia nossos</span>
+      <button class="cookie-link-btn" type="button" data-open-policy data-i18n="legal.termsAndPrivacy">Termos e Política de Privacidade</button>.
+    </p>
+    <div class="cookie-actions">
+      <button class="cookie-reject" type="button" id="reject-cookies" data-i18n="cookie.reject">Recusar</button>
+      <button class="cookie-accept" type="button" id="accept-cookies" data-i18n="cookie.accept">Aceitar</button>
+    </div>
+  </div>
+
+  <!-- Modal: Detalhes da Acomodação -->
+  <dialog class="app-dialog" id="room-detail-dialog" aria-labelledby="detail-room-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-kicker" id="detail-room-cat">Suíte</p>
+          <h2 id="detail-room-title">Suíte Horizonte</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog="room-detail-dialog" aria-label="Fechar detalhes">×</button>
+      </div>
+      <div class="dialog-body">
+        <div class="room-detail-hero">
+          <img id="detail-room-img" src="./assets/img/suite-horizonte.jpg" alt="" width="1152" height="864">
+        </div>
+        <div class="detail-meta-grid" id="detail-meta-grid"></div>
+        <p id="detail-room-desc" style="color:var(--ink-soft);font-size:0.94rem;line-height:1.68;"></p>
+        <div>
+          <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin-bottom:10px;" data-i18n="detail.amenitiesTitle">O que está incluso</h3>
+          <div class="detail-amenities" id="detail-amenities"></div>
+        </div>
+        <div class="dialog-actions-row">
+          <button type="button" class="btn btn--outline" data-close-dialog="room-detail-dialog" data-i18n="detail.close">Voltar</button>
+          <button type="button" class="btn btn--primary" id="detail-select-btn" data-i18n="detail.select">Selecionar esta suíte</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Política e Termos LGPD -->
+  <dialog class="app-dialog" id="policy-dialog" aria-labelledby="policy-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-kicker" data-i18n="legal.kicker">Informação legal</p>
+          <h2 id="policy-title" data-i18n="legal.termsAndPrivacy">Termos de Uso e Política de Privacidade</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog="policy-dialog" aria-label="Fechar termos">×</button>
+      </div>
+      <div class="dialog-body">
+        <div class="policy-scroll">
+          <h3 data-i18n="legal.s1.t">Uso do site</h3>
+          <p data-i18n="legal.s1.p">Este website apresenta informações institucionais sobre o Hotel Oblívio e oferece uma simulação front-end de consulta de disponibilidade e reserva.</p>
+          <h3 data-i18n="legal.s2.t">Dados pessoais e LGPD</h3>
+          <p data-i18n="legal.s2.p">Nome, e-mail, telefone e datas de estadia são utilizados exclusivamente para atendimento hoteleiro e processamento da solicitação. Nenhum dado de cartão é enviado a servidores externos nesta demonstração.</p>
+          <h3 data-i18n="legal.s3.t">Cookies e preferências</h3>
+          <p data-i18n="legal.s3.p">Usamos armazenamento local essencial apenas para lembrar seu idioma, o tema claro/escuro e a decisão sobre este aviso.</p>
+          <h3 data-i18n="legal.s4.t">Direitos do titular</h3>
+          <p data-i18n="legal.s4.p">Nos termos da LGPD, o titular pode solicitar acesso, correção, atualização ou exclusão de seus dados pelos canais de contato indicados neste site.</p>
+        </div>
+        <div class="dialog-actions-row">
+          <button type="button" class="btn btn--primary" data-close-dialog="policy-dialog" data-i18n="legal.understood">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Fluxo de Reserva Multi-Etapas -->
+  <dialog class="app-dialog" id="reservation-dialog" aria-labelledby="reservation-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-kicker" data-i18n="res.kicker">Reserva direta</p>
+          <h2 id="reservation-title" data-i18n="res.titlePending">Sua reserva</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog="reservation-dialog" aria-label="Fechar reserva">×</button>
+      </div>
+
+      <div class="stepper" id="reservation-stepper" aria-label="Etapas da reserva">
+        <div class="step-pill is-active" data-step-indicator="pending"><span>1</span><em data-i18n="step.1" style="font-style:normal;">Estadia</em></div>
+        <div class="step-divider" aria-hidden="true"></div>
+        <div class="step-pill" data-step-indicator="payment"><span>2</span><em data-i18n="step.2" style="font-style:normal;">Pagamento</em></div>
+        <div class="step-divider" aria-hidden="true"></div>
+        <div class="step-pill" data-step-indicator="success"><span>3</span><em data-i18n="step.3" style="font-style:normal;">Confirmação</em></div>
+      </div>
+
+      <form class="dialog-body" id="reservation-form" novalidate>
+        <!-- Etapa 1: Carrinho / Lista de reservas -->
+        <section id="step-pending">
+          <div class="pending-empty-state" id="pending-empty">
+            <h3 data-i18n="res.emptyTitle">Nenhuma suíte adicionada ainda</h3>
+            <p data-i18n="res.emptyDesc">Escolha uma das acomodações no catálogo e monte sua estadia com datas e adicionais.</p>
+            <button type="button" class="btn btn--primary" id="empty-browse-btn" data-i18n="res.browseBtn">Escolher acomodação</button>
+          </div>
+          <div class="pending-list" id="pending-list"></div>
+
+          <div class="summary-box" id="pending-summary" hidden style="margin-top:14px;">
+            <span data-i18n="res.totalPending">Total das reservas</span>
+            <strong class="tabular" id="pending-total">R$ 0,00</strong>
+          </div>
+
+          <div class="dialog-actions-row" id="pending-actions" style="margin-top:16px;" hidden>
+            <button type="button" class="btn btn--outline" data-close-dialog="reservation-dialog" data-i18n="res.addAnother">Adicionar outra suíte</button>
+            <button type="button" class="btn btn--primary" id="go-payment-btn" data-i18n="res.goPayment">Continuar para pagamento</button>
+          </div>
+        </section>
+
+        <!-- Etapa 2: Dados do Hóspede e Pagamento -->
+        <section id="step-payment" hidden style="display:flex;flex-direction:column;gap:16px;">
+          <div class="form-grid-2">
+            <label class="field">
+              <span data-i18n="form.name">Nome completo</span>
+              <input name="guestName" autocomplete="name" maxlength="80" required data-placeholder-i18n="form.namePh" placeholder="Seu nome">
+            </label>
+            <label class="field">
+              <span data-i18n="res.doc">CPF ou passaporte</span>
+              <input name="guestDoc" maxlength="20" required placeholder="000.000.000-00">
+            </label>
+          </div>
+
+          <div class="form-grid-2">
+            <label class="field">
+              <span data-i18n="form.email">E-mail</span>
+              <input name="guestEmail" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
+            </label>
+            <label class="field">
+              <span data-i18n="form.phone">Telefone</span>
+              <input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="15" required placeholder="(61) 99999-9999">
+            </label>
+          </div>
+
+          <fieldset>
+            <legend class="builder-addons-head" style="color:var(--ink-subtle);margin-bottom:8px;" data-i18n="pay.method">Forma de pagamento</legend>
+            <div class="payment-tabs" id="payment-tabs">
+              <label class="payment-tab is-active">
+                <input type="radio" name="paymentMethod" value="pix" checked>
+                <span>Pix</span>
+              </label>
+              <label class="payment-tab">
+                <input type="radio" name="paymentMethod" value="card">
+                <span data-i18n="pay.card">Cartão</span>
+              </label>
+              <label class="payment-tab">
+                <input type="radio" name="paymentMethod" value="boleto">
+                <span>Boleto</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Painel Pix -->
+          <div class="payment-panel" id="panel-pix">
+            <p style="font-size:0.84rem;color:var(--ink-soft);" data-i18n="pay.pixInfo">
+              Confirmação imediata simulada. Utilize a chave abaixo para testar o fluxo de cópia:
+            </p>
+            <div class="pix-code-box">
+              <span id="pix-key">reservas@hoteloblivio.com.br</span>
+              <button type="button" class="btn-copy-pix" id="copy-pix-btn" data-i18n="pay.copy">Copiar</button>
+            </div>
+          </div>
+
+          <!-- Painel Cartão -->
+          <div class="payment-panel" id="panel-card" hidden>
+            <div class="form-grid-2">
+              <label class="field">
+                <span data-i18n="pay.cardName">Nome impresso no cartão</span>
+                <input name="cardName" autocomplete="cc-name" maxlength="80" placeholder="NOME COMO NO CARTÃO">
+              </label>
+              <label class="field">
+                <span data-i18n="pay.cardNumber">Número do cartão</span>
+                <input name="cardNumber" autocomplete="cc-number" inputmode="numeric" maxlength="23" placeholder="0000 0000 0000 0000">
+              </label>
+            </div>
+            <div class="form-grid-2">
+              <label class="field">
+                <span data-i18n="pay.expiry">Validade</span>
+                <input name="cardExpiry" autocomplete="cc-exp" inputmode="numeric" maxlength="5" placeholder="MM/AA">
+              </label>
+              <label class="field">
+                <span data-i18n="pay.cvv">CVV</span>
+                <input name="cardCvv" autocomplete="cc-csc" inputmode="numeric" maxlength="4" placeholder="000">
+              </label>
+            </div>
+          </div>
+
+          <!-- Painel Boleto -->
+          <div class="payment-panel" id="panel-boleto" hidden>
+            <p style="font-size:0.84rem;color:var(--ink-soft);" data-i18n="pay.boletoInfo">
+              O boleto demonstrativo vence em até 2 dias úteis. A confirmação real depende da integração com um gateway bancário.
+            </p>
+          </div>
+
+          <div class="summary-box">
+            <span data-i18n="pay.total">Total da reserva</span>
+            <strong class="tabular" id="payment-total">R$ 0,00</strong>
+          </div>
+
+          <p class="validation-msg" id="payment-error" role="alert"></p>
+
+          <div class="dialog-actions-row">
+            <button type="button" class="btn btn--outline" id="back-to-pending-btn" data-i18n="res.back">Voltar</button>
+            <button type="submit" class="btn btn--primary" id="confirm-booking-btn" data-i18n="pay.confirm">Confirmar reserva</button>
+          </div>
+        </section>
+
+        <!-- Etapa 3: Confirmação -->
+        <section id="step-success" hidden>
+          <div class="success-panel">
+            <div class="success-ring" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <h3 data-i18n="success.title">Reserva registrada com sucesso</h3>
+            <p style="font-size:0.9rem;color:var(--ink-soft);max-width:420px;" data-i18n="success.desc">
+              Simulação concluída! Guarde o código abaixo para referência do seu atendimento demonstrativo.
+            </p>
+            <div class="receipt-card" id="success-receipt"></div>
+            <button type="button" class="btn btn--primary" data-close-dialog="reservation-dialog" data-i18n="success.done">Concluir</button>
+          </div>
+        </section>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Toast de Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/i18n.js" defer></script>
+  <script src="./js/reservas-model.js" defer></script>
+  <script src="./js/main.js" defer></script>
+</body>
+</html>

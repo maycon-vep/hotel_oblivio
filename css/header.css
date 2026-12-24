@@ -1,0 +1,484 @@
+/* ==========================================================================
+   HEADER.CSS — Hotel Oblívio
+   Cabeçalho translúcido sobre o hero que se transforma em barra fosca ao rolar
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    height 0.35s ease;
+}
+
+.site-header.scrolled,
+.site-header.menu-open {
+  height: 70px;
+  background-color: var(--header-bg-scrolled);
+  border-bottom-color: var(--header-border-scrolled);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4.5vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Marca */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+  color: #f7f4ee;
+  transition: opacity 0.25s ease, color 0.3s ease;
+}
+
+.site-header.scrolled .brand,
+.site-header.menu-open .brand {
+  color: var(--ink);
+}
+
+.brand:hover {
+  opacity: 0.86;
+}
+
+.brand-mark-wrap {
+  position: relative;
+  width: 38px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.3s ease;
+}
+
+/* Troca suave entre emblema claro (sobre hero escuro) e escuro (sobre header claro) */
+.brand-mark--dark {
+  opacity: 0;
+}
+
+.brand-mark--light {
+  opacity: 1;
+}
+
+.site-header.scrolled .brand-mark--dark,
+.site-header.menu-open .brand-mark--dark {
+  opacity: 1;
+}
+
+.site-header.scrolled .brand-mark--light,
+.site-header.menu-open .brand-mark--light {
+  opacity: 0;
+}
+
+:root[data-theme="dark"] .site-header.scrolled .brand-mark--dark,
+:root[data-theme="dark"] .site-header.menu-open .brand-mark--dark {
+  opacity: 0;
+}
+
+:root[data-theme="dark"] .site-header.scrolled .brand-mark--light,
+:root[data-theme="dark"] .site-header.menu-open .brand-mark--light {
+  opacity: 1;
+}
+
+.brand-wordmark {
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Navegação Principal */
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(247, 244, 238, 0.9);
+  padding-block: 6px;
+  transition: color 0.25s ease;
+}
+
+.site-header.scrolled .nav-link {
+  color: var(--ink-soft);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--accent-light);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.site-header.scrolled .nav-link::after {
+  background-color: var(--accent);
+}
+
+.nav-link:hover {
+  color: #ffffff;
+}
+
+.site-header.scrolled .nav-link:hover {
+  color: var(--ink);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Ações do Cabeçalho (Idioma, Tema, Reserva) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(247, 244, 238, 0.26);
+  background-color: rgba(11, 22, 19, 0.3);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.site-header.scrolled .language-switcher {
+  border-color: var(--border);
+  background-color: var(--surface-muted);
+}
+
+.language-button {
+  min-width: 32px;
+  height: 28px;
+  padding-inline: 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(247, 244, 238, 0.78);
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.site-header.scrolled .language-button {
+  color: var(--ink-soft);
+}
+
+.language-button:hover {
+  color: #ffffff;
+}
+
+.site-header.scrolled .language-button:hover {
+  color: var(--ink);
+}
+
+.language-button.active {
+  background-color: var(--accent-light);
+  color: #12211c;
+}
+
+.site-header.scrolled .language-button.active {
+  background-color: var(--forest);
+  color: #f7f4ee;
+}
+
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(247, 244, 238, 0.26);
+  background-color: rgba(11, 22, 19, 0.3);
+  color: #f7f4ee;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.site-header.scrolled .theme-toggle,
+.site-header.menu-open .theme-toggle {
+  border-color: var(--border);
+  background-color: var(--surface-muted);
+  color: var(--ink);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent-light);
+  color: var(--accent-light);
+}
+
+.site-header.scrolled .theme-toggle:hover,
+.site-header.menu-open .theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-toggle .icon-moon { display: block; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-light);
+  color: #12211c;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, transform 0.2s ease, color 0.25s ease;
+}
+
+.nav-cta:hover {
+  background-color: #e4cc96;
+  transform: translateY(-1px);
+}
+
+.site-header.scrolled .nav-cta,
+.site-header.menu-open .nav-cta {
+  background-color: var(--forest);
+  color: #f7f4ee;
+}
+
+.site-header.scrolled .nav-cta:hover,
+.site-header.menu-open .nav-cta:hover {
+  background-color: var(--forest-hover);
+}
+
+.reservation-badge {
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 6px;
+  border-radius: var(--radius-pill);
+  display: inline-grid;
+  place-items: center;
+  background-color: #12211c;
+  color: var(--accent-light);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.site-header.scrolled .reservation-badge,
+.site-header.menu-open .reservation-badge {
+  background-color: var(--accent-light);
+  color: #12211c;
+}
+
+.reservation-badge[hidden] {
+  display: none;
+}
+
+.nav-cta-icon-mobile {
+  display: none;
+}
+
+/* Botão Mobile */
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(247, 244, 238, 0.28);
+  background-color: rgba(11, 22, 19, 0.35);
+}
+
+.site-header.scrolled .menu-toggle,
+.site-header.menu-open .menu-toggle {
+  border-color: var(--border);
+  background-color: var(--surface-muted);
+}
+
+.menu-toggle span {
+  width: 18px;
+  height: 1.5px;
+  background-color: #f7f4ee;
+  border-radius: 2px;
+  transition: transform 0.28s var(--ease-out), opacity 0.2s ease, background-color 0.25s ease;
+}
+
+.site-header.scrolled .menu-toggle span,
+.site-header.menu-open .menu-toggle span {
+  background-color: var(--ink);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* Drawer Mobile */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 880;
+  background-color: rgba(11, 22, 19, 0.55);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(340px, 86vw);
+  height: 100%;
+  padding: 96px 28px 32px;
+  background-color: var(--surface-elevated);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: translateX(100%);
+  transition: transform 0.35s var(--ease-out);
+  box-shadow: var(--shadow-lg);
+}
+
+.mobile-drawer.is-open .mobile-drawer-panel {
+  transform: translateX(0);
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.mobile-nav-list a {
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobile-nav-list a span {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.mobile-drawer-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mobile-utils {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mobile-utils .language-switcher {
+  border-color: var(--border);
+  background-color: var(--surface-muted);
+}
+
+.mobile-utils .language-button {
+  color: var(--ink-soft);
+}
+
+.mobile-utils .language-button.active {
+  background-color: var(--forest);
+  color: #f7f4ee;
+}
+
+@media (max-width: 1024px) {
+  .main-nav {
+    display: none;
+  }
+
+  .header-actions .language-switcher,
+  .header-actions .nav-cta-text-desktop {
+    display: none;
+  }
+
+  .nav-cta-icon-mobile {
+    display: block;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-wordmark {
+    font-size: 1.24rem;
+  }
+
+  .nav-cta {
+    padding: 0 13px;
+    min-height: 36px;
+    font-size: 0.76rem;
+  }
+}

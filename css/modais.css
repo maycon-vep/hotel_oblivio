@@ -1,0 +1,650 @@
+/* ==========================================================================
+   MODAIS.CSS — Hotel Oblívio
+   Modais de reserva (multi-etapas), detalhes da suíte, LGPD, cookies e toast
+   ========================================================================== */
+
+/* Diálogo base */
+.app-dialog {
+  width: min(740px, calc(100% - 28px));
+  max-height: calc(100vh - 28px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-elevated);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.app-dialog [hidden],
+.builder-summary [hidden],
+.reservation-badge[hidden] {
+  display: none !important;
+}
+
+.app-dialog::backdrop {
+  background-color: rgba(11, 22, 19, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.app-dialog[open] {
+  animation: dialogIn 0.28s var(--ease-out);
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dialog-shell {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 28px);
+}
+
+.dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dialog-header h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.dialog-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.dialog-close {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  font-size: 1.3rem;
+  line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.dialog-close:hover {
+  background-color: var(--surface-muted);
+  color: var(--ink);
+}
+
+.dialog-body {
+  padding: 24px 28px 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Indicador de Etapas */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-subtle);
+}
+
+.step-pill span {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+}
+
+.step-pill.is-active {
+  color: var(--ink);
+}
+
+.step-pill.is-active span {
+  background-color: var(--forest);
+  border-color: var(--forest);
+  color: #f7f4ee;
+}
+
+.step-pill.is-done {
+  color: var(--accent);
+}
+
+.step-pill.is-done span {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.step-divider {
+  flex: 1;
+  height: 1px;
+  background-color: var(--border);
+  max-width: 44px;
+}
+
+/* Itens pendentes */
+.pending-empty-state {
+  text-align: center;
+  padding: 36px 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px dashed var(--border-strong);
+}
+
+.pending-empty-state h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+.pending-empty-state p {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+
+.pending-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pending-item {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.pending-item img {
+  width: 96px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.pending-item-info strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.26rem;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.pending-item-meta {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin-top: 3px;
+}
+
+.pending-item-addons {
+  font-size: 0.74rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.pending-item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.pending-item-price {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.btn-remove {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--danger);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--danger-bg);
+  transition: opacity 0.2s ease;
+}
+
+.btn-remove:hover {
+  opacity: 0.8;
+}
+
+/* Formulário de pagamento */
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.payment-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.payment-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.payment-tab input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.payment-tab.is-active {
+  border-color: var(--forest);
+  background-color: var(--forest);
+  color: #f7f4ee;
+}
+
+.payment-panel {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.payment-panel[hidden] {
+  display: none;
+}
+
+.pix-code-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  word-break: break-all;
+}
+
+.btn-copy-pix {
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--forest);
+  color: #f7f4ee;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.summary-box {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.summary-box span {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.summary-box strong {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dialog-actions-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dialog-actions-row .btn--primary {
+  flex: 1;
+}
+
+.validation-msg {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.validation-msg:empty {
+  display: none;
+}
+
+/* Tela de sucesso */
+.success-panel {
+  text-align: center;
+  padding: 20px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.success-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-pill);
+  background-color: var(--forest);
+  color: var(--accent-light);
+  display: grid;
+  place-items: center;
+}
+
+.success-panel h3 {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.receipt-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.86rem;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink-soft);
+}
+
+.receipt-row strong {
+  color: var(--ink);
+  text-align: right;
+}
+
+/* Modal de Detalhes da Suíte */
+.room-detail-hero {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.room-detail-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.detail-meta-cell {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.detail-meta-cell small {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-subtle);
+}
+
+.detail-meta-cell strong {
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.detail-amenities {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.detail-amenity {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.detail-amenity svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Modal de Termos & LGPD */
+.policy-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+
+.policy-scroll h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+/* Banner de Cookies */
+.cookie-banner {
+  position: fixed;
+  z-index: 950;
+  left: 22px;
+  bottom: 22px;
+  width: min(440px, calc(100% - 32px));
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--dark-bg);
+  color: var(--dark-ink);
+  border: 1px solid rgba(213, 186, 128, 0.25);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transform: translateY(calc(100% + 40px));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.4s var(--ease-out), opacity 0.35s ease;
+}
+
+.cookie-banner.show {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cookie-banner p {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--dark-ink-soft);
+}
+
+.cookie-banner strong {
+  color: #fbf9f4;
+}
+
+.cookie-link-btn {
+  color: var(--accent-light);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: inherit;
+}
+
+.cookie-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.cookie-actions button {
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.cookie-reject {
+  border: 1px solid rgba(244, 240, 231, 0.28);
+  color: var(--dark-ink);
+}
+
+.cookie-reject:hover {
+  background-color: rgba(244, 240, 231, 0.08);
+}
+
+.cookie-accept {
+  background-color: var(--accent-light);
+  color: #12211c;
+}
+
+.cookie-accept:hover {
+  background-color: #e4cc96;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  z-index: 990;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 24px);
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  background-color: var(--dark-bg);
+  color: #fbf9f4;
+  border: 1px solid rgba(213, 186, 128, 0.35);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.84rem;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.32s var(--ease-out), opacity 0.28s ease;
+  max-width: calc(100% - 32px);
+  text-align: center;
+}
+
+.toast.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .dialog-header,
+  .dialog-body,
+  .stepper {
+    padding-inline: 18px;
+  }
+
+  .pending-item {
+    grid-template-columns: 72px 1fr;
+  }
+
+  .pending-item img {
+    width: 72px;
+    height: 64px;
+  }
+
+  .pending-item-right {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+
+  .form-grid-2,
+  .detail-meta-grid,
+  .detail-amenities {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-tabs {
+    grid-template-columns: 1fr;
+  }
+}
